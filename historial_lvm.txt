@@ -1,0 +1,32 @@
+    1  lsblk
+    2  sudo fdisk /dev/sdd
+    3  free -h
+    4  sudo mkswap /dev/sdd1
+    5  sudo swapon /dev/sdd1
+    6  free -h
+    7  swapon -s
+    8  sudo fdisk /dev/sdc
+    9  sudo wipefs -a /dev/sdc1
+   10  sudo wipefs -a /dev/sdc2 /dev/sdd2 /dev/sdd3 /dev/sdd5 /dev/sdd6 
+   11  sudo pvcreate /dev/sdd2 /dev/sdd3 /dev/sdd5 /dev/sdd6 /dev/sdc1 /dev/sdc2
+   12  sudo pvs
+   13  sudo vgcreate vg_datos /dev/sdc1 /dev/sdd2
+   14  sudo vgs
+   15  sudo pvs
+   16  sudo vgcreate vg_web /dev/sdc2
+   17  sudo pvs
+   18  sudo lvcreate -L 1G vg_web -n lv_web1
+   19  sudo lvcreate -L 512M vg_web -n lv_web2
+   20  sudo lvcreate -L 512M vg_web -n lv_web3
+   21  sudo lvs
+   22  sudo pvs
+   23  sudo fdisk -l
+   24  sudo mkfs.ext4 /dev/mapper/vg_web-lv_web1
+   25  sudo mkfs.ext4 /dev/mapper/vg_web-lv_web2
+   26  sudo mkfs.ext4 /dev/mapper/vg_web-lv_web3
+   27  git clone https://github.com/dalluna2011-byte/TP2_AySO_Benitez_Dalma.git
+   28  cd TP2_AySO_Benitez_Dalma/
+   29  sudo pvs > pvs.txt
+   30  sudo vgs > vgs.txt
+   31  sudo lvs > lvs.txt
+   32  history > historial_lvm.txt
